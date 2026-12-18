@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TECH STACK CONSTELLATION & MATRIX (SAHASHRA JANITH SKILLS)
+   TECH STACK CONSTELLATION & MATRIX (SAHASHRA JANITH SKILLS V4.0)
    ========================================================================== */
 
 const skillDetails = {
@@ -19,13 +19,21 @@ const skillDetails = {
     glow: 'rgba(0, 164, 189, 0.45)',
     icon: 'fa-solid fa-database'
   },
-  'Java (Desktop & Android)': {
-    title: 'Java Systems',
-    role: 'Desktop & Core OOP Software',
+  'REST APIs & Payment Gateways': {
+    title: 'REST APIs & PayHere',
+    role: 'JSON APIs & Payment SDKs',
     badge: 'Advanced',
-    gradient: 'linear-gradient(135deg, #f89820 0%, #e76f00 100%)',
-    glow: 'rgba(248, 152, 32, 0.45)',
-    icon: 'fa-brands fa-java'
+    gradient: 'linear-gradient(135deg, #06b6d4 0%, #2563eb 100%)',
+    glow: 'rgba(6, 182, 212, 0.45)',
+    icon: 'fa-solid fa-plug-circle-bolt'
+  },
+  'WMS, POS & E-Commerce Engines': {
+    title: 'WMS, POS & E-Com',
+    role: 'Inventory, Billing & Carts',
+    badge: 'Expert',
+    gradient: 'linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%)',
+    glow: 'rgba(56, 189, 248, 0.45)',
+    icon: 'fa-solid fa-warehouse'
   },
   'JavaScript (ES6+)': {
     title: 'JavaScript (ES6+)',
@@ -44,28 +52,52 @@ const skillDetails = {
     icon: 'fa-brands fa-html5'
   },
   'Glassmorphic UI Design': {
-    title: 'Glassmorphic UI',
-    role: 'Cyberpunk & Modern Micro-UX',
-    badge: 'Creative',
+    title: 'Modern UI Systems',
+    role: 'Glassmorphism & Micro-UX',
+    badge: 'Expert',
     gradient: 'linear-gradient(135deg, #00f2fe 0%, #4facfe 100%)',
     glow: 'rgba(0, 242, 254, 0.45)',
     icon: 'fa-solid fa-wand-magic-sparkles'
   },
   'Three.js & 3D WebGL': {
-    title: 'Three.js & 3D',
-    role: 'Canvas WebGL & 3D Worlds',
+    title: 'Three.js & 3D WebGL',
+    role: 'Interactive Canvas & Motion',
     badge: 'Advanced',
     gradient: 'linear-gradient(135deg, #a855f7 0%, #6366f1 100%)',
     glow: 'rgba(168, 85, 247, 0.45)',
     icon: 'fa-solid fa-cubes'
   },
+  'Flutter & Dart': {
+    title: 'Flutter & Dart',
+    role: 'Cross-Platform Mobile UI',
+    badge: 'Advanced',
+    gradient: 'linear-gradient(135deg, #42a5f5 0%, #0d47a1 100%)',
+    glow: 'rgba(66, 165, 245, 0.45)',
+    icon: 'fa-solid fa-mobile-screen-button'
+  },
   'Android App Development': {
     title: 'Android Native',
-    role: 'Java SDK & Mobile Apps',
+    role: 'Java SDK, XML & Biometrics',
     badge: 'Advanced',
     gradient: 'linear-gradient(135deg, #3ddc84 0%, #10b981 100%)',
     glow: 'rgba(61, 220, 132, 0.45)',
     icon: 'fa-brands fa-android'
+  },
+  'Java (Desktop & Android)': {
+    title: 'Java Systems',
+    role: 'Core OOP & Desktop Apps',
+    badge: 'Advanced',
+    gradient: 'linear-gradient(135deg, #f89820 0%, #e76f00 100%)',
+    glow: 'rgba(248, 152, 32, 0.45)',
+    icon: 'fa-brands fa-java'
+  },
+  'Git & GitHub Repositories': {
+    title: 'Git & GitHub',
+    role: 'Version Control & CI/CD',
+    badge: 'Expert',
+    gradient: 'linear-gradient(135deg, #f05032 0%, #c7381d 100%)',
+    glow: 'rgba(240, 80, 50, 0.45)',
+    icon: 'fa-brands fa-github'
   },
   'Fullstack E-Commerce Engine': {
     title: 'E-Commerce Engines',
@@ -74,22 +106,6 @@ const skillDetails = {
     gradient: 'linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%)',
     glow: 'rgba(56, 189, 248, 0.45)',
     icon: 'fa-solid fa-cart-shopping'
-  },
-  'Git & GitHub Repositories': {
-    title: 'Git & GitHub',
-    role: 'Version Control & Workflows',
-    badge: 'Expert',
-    gradient: 'linear-gradient(135deg, #f05032 0%, #c7381d 100%)',
-    glow: 'rgba(240, 80, 50, 0.45)',
-    icon: 'fa-brands fa-github'
-  },
-  'NVQ 4 & ICT Diploma Stack': {
-    title: 'NVQ 4 & ICT Diploma',
-    role: 'National Certified Standard',
-    badge: 'Certified',
-    gradient: 'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)',
-    glow: 'rgba(251, 191, 36, 0.45)',
-    icon: 'fa-solid fa-award'
   }
 };
 
@@ -105,15 +121,16 @@ const defaultSkill = {
 const skillsData = [
   { name: 'PHP & Server Architecture', category: 'backend' },
   { name: 'MySQL & Database Design', category: 'backend' },
-  { name: 'Java (Desktop & Android)', category: 'backend' },
+  { name: 'REST APIs & Payment Gateways', category: 'backend' },
+  { name: 'WMS, POS & E-Commerce Engines', category: 'backend' },
   { name: 'JavaScript (ES6+)', category: 'frontend' },
   { name: 'HTML5 & Responsive CSS3', category: 'frontend' },
   { name: 'Glassmorphic UI Design', category: 'frontend' },
-  { name: 'Three.js & 3D WebGL', category: '3d' },
+  { name: 'Three.js & 3D WebGL', category: 'frontend' },
+  { name: 'Flutter & Dart', category: 'tools' },
   { name: 'Android App Development', category: 'tools' },
-  { name: 'Fullstack E-Commerce Engine', category: 'backend' },
-  { name: 'Git & GitHub Repositories', category: 'tools' },
-  { name: 'NVQ 4 & ICT Diploma Stack', category: 'tools' }
+  { name: 'Java (Desktop & Android)', category: 'tools' },
+  { name: 'Git & GitHub Repositories', category: 'tools' }
 ];
 
 class SkillsMatrix {
@@ -135,9 +152,8 @@ class SkillsMatrix {
     if (!this.filterContainer) return;
     const categories = [
       { id: 'all', label: 'All Tech Stack', icon: 'fa-solid fa-bolt' },
-      { id: 'backend', label: 'Backend & Core', icon: 'fa-solid fa-server' },
-      { id: 'frontend', label: 'Frontend & UI', icon: 'fa-solid fa-code' },
-      { id: '3d', label: '3D & Motion', icon: 'fa-solid fa-cubes' },
+      { id: 'backend', label: 'Backend & Systems', icon: 'fa-solid fa-server' },
+      { id: 'frontend', label: 'Frontend & 3D UI', icon: 'fa-solid fa-code' },
       { id: 'tools', label: 'Mobile & Tools', icon: 'fa-solid fa-mobile-screen-button' }
     ];
 
@@ -155,21 +171,32 @@ class SkillsMatrix {
         this.filterContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         button.classList.add('active');
         this.renderSkills(cat);
-        if (window.soundFx) window.soundFx.playClickSound();
+        if (window.audioController) window.audioController.playClickSound();
       });
     });
   }
 
   renderSkills(category) {
-    const list = (window.portfolioData && window.portfolioData.skills && window.portfolioData.skills.length) ? window.portfolioData.skills : skillsData;
-    const filtered = category === 'all' ? list : list.filter(s => s.category === category);
+    const list = (window.portfolioData && Array.isArray(window.portfolioData.skills) && window.portfolioData.skills.length)
+      ? window.portfolioData.skills
+      : skillsData;
+
+    const filtered = category === 'all'
+      ? list
+      : list.filter(s => {
+          if (category === 'frontend' && s.category === '3d') return true;
+          return s.category === category;
+        });
 
     this.container.innerHTML = filtered.map(skill => {
-      const meta = skillDetails[skill.name] || defaultSkill;
+      const meta = skillDetails[skill.name] || {
+        ...defaultSkill,
+        title: skill.name || defaultSkill.title
+      };
       return `
         <div class="tech-pill-card tilt-card" style="--card-grad:${meta.gradient}; --card-glow:${meta.glow};">
           <div class="tech-card-glow" style="background:${meta.gradient};"></div>
-          
+
           <div class="tech-card-top">
             <div class="tech-icon-circle" style="background:${meta.gradient}; box-shadow:0 8px 20px ${meta.glow};">
               <i class="${meta.icon}"></i>
@@ -193,6 +220,7 @@ class SkillsMatrix {
   }
 
   applyTiltEffect() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     this.container.querySelectorAll('.tech-pill-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -210,7 +238,7 @@ class SkillsMatrix {
       });
 
       card.addEventListener('mouseenter', () => {
-        if (window.soundFx) window.soundFx.playHoverSound();
+        if (window.audioController) window.audioController.playHoverSound();
       });
     });
   }

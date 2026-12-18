@@ -133,10 +133,11 @@ if (is_array($assetFiles)) {
       <div class="form-group">
         <label>Category</label>
         <select name="category" class="form-control">
-          <option value="fullstack" <?php echo ($editItem['category'] ?? '') === 'fullstack' ? 'selected' : ''; ?>>Fullstack & LMS</option>
+          <option value="fullstack" <?php echo ($editItem['category'] ?? '') === 'fullstack' ? 'selected' : ''; ?>>LMS &amp; Education Portals</option>
+          <option value="enterprise" <?php echo ($editItem['category'] ?? '') === 'enterprise' ? 'selected' : ''; ?>>Business Systems (WMS &amp; POS)</option>
           <option value="ecom" <?php echo ($editItem['category'] ?? '') === 'ecom' ? 'selected' : ''; ?>>E-Commerce</option>
-          <option value="frontend" <?php echo ($editItem['category'] ?? '') === 'frontend' ? 'selected' : ''; ?>>Web Portals & Frontend</option>
-          <option value="mobile" <?php echo ($editItem['category'] ?? '') === 'mobile' ? 'selected' : ''; ?>>Android Mobile Apps</option>
+          <option value="frontend" <?php echo ($editItem['category'] ?? '') === 'frontend' ? 'selected' : ''; ?>>Web Portals &amp; Frontend</option>
+          <option value="mobile" <?php echo ($editItem['category'] ?? '') === 'mobile' ? 'selected' : ''; ?>>Mobile Apps (Android / Flutter)</option>
         </select>
       </div>
 

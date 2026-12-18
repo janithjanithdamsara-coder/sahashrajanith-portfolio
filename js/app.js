@@ -1,15 +1,15 @@
 /* ==========================================================================
-   SAHASHRA JANITH - MASTER APPLICATION INITIALIZER & EVENT CONTROLLER
+   SAHASHRA JANITH - MASTER APPLICATION INITIALIZER & EVENT CONTROLLER (V4.0)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  fixMissingFeatureIcons();
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    try { window.lucide.createIcons(); } catch(e) {}
+    try { window.lucide.createIcons(); } catch (e) {}
   }
   initCustomCursor();
   initScrollReveal();
   initStickyHeader();
+  initScrollSpy();
   initScrollTopButton();
   initMobileDrawer();
   initThemeToggle();
@@ -30,13 +30,13 @@ function initVisitorTracker() {
         }
       }
     })
-    .catch(err => console.log('Visitor tracker note:', err));
+    .catch(() => {});
 }
 
-/* --- Custom Cursor Tracking --- */
+/* --- Custom Cursor Tracking (Desktop Only) --- */
 function initCustomCursor() {
   if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768) {
-    return; // Completely disable animation loop on mobile/touch screens
+    return;
   }
   const cursor = document.getElementById('custom-cursor');
   const follower = document.getElementById('custom-cursor-follower');
@@ -49,7 +49,6 @@ function initCustomCursor() {
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-
     cursor.style.left = `${mouseX}px`;
     cursor.style.top = `${mouseY}px`;
   });
@@ -57,20 +56,19 @@ function initCustomCursor() {
   function animateFollower() {
     followerX += (mouseX - followerX) * 0.15;
     followerY += (mouseY - followerY) * 0.15;
-
     follower.style.left = `${followerX}px`;
     follower.style.top = `${followerY}px`;
-
     requestAnimationFrame(animateFollower);
   }
 
   animateFollower();
 
-  // Cursor Hover States for Interactive Elements
-  const hoverables = document.querySelectorAll('a, button, input, textarea, .tilt-card, .project-card, .skill-card');
-  hoverables.forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest('a, button, input, textarea, .tilt-card, .project-card, .tech-pill-card, .bento-card')) {
+      document.body.classList.add('cursor-hover');
+    } else {
+      document.body.classList.remove('cursor-hover');
+    }
   });
 }
 
@@ -85,8 +83,8 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
   });
 
   revealElements.forEach(el => observer.observe(el));
@@ -97,13 +95,62 @@ function initStickyHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
 
-  window.addEventListener('scroll', () => {
+  const updateHeader = () => {
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
+/* --- Active Navigation Scrollspy (Desktop & Mobile) --- */
+function initScrollSpy() {
+  const sections = document.querySelectorAll('main section[id]');
+  const desktopLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link[href^="#"]');
+
+  if (!sections.length) return;
+
+  const setActive = (id) => {
+    const hash = `#${id}`;
+    desktopLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === hash);
+    });
+    mobileLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === hash);
+    });
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const scrollPos = window.scrollY + 150;
+      let currentId = sections[0].id;
+
+      sections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop) {
+          currentId = sec.id;
+        }
+      });
+
+      // Highlight Contact when scrolled to the very bottom
+      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40)) {
+        currentId = sections[sections.length - 1].id;
+      }
+
+      setActive(currentId);
+      ticking = false;
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 /* --- Floating Scroll-To-Top Button Controller --- */
@@ -117,7 +164,7 @@ function initScrollTopButton() {
     } else {
       scrollTopBtn.classList.remove('is-visible');
     }
-  });
+  }, { passive: true });
 
   scrollTopBtn.addEventListener('click', () => {
     if (window.audioController) {
@@ -173,23 +220,33 @@ function initMobileDrawer() {
   });
 }
 
-/* --- Theme Toggle Controller (Cyber / Emerald / Amber) --- */
+/* --- Theme Toggle Controller (Cyber / Emerald / Amber with Persistence) --- */
 function initThemeToggle() {
   const themeBtn = document.getElementById('theme-toggle');
-  if (!themeBtn) return;
-
   const themes = ['theme-cyber', 'theme-emerald', 'theme-amber'];
-  let currentThemeIndex = 0;
+
+  try {
+    const saved = localStorage.getItem('sj_theme');
+    if (saved && themes.includes(saved)) {
+      document.body.classList.remove(...themes);
+      document.body.classList.add(saved);
+    }
+  } catch (e) {}
+
+  if (!themeBtn) return;
 
   themeBtn.addEventListener('click', () => {
     if (window.audioController) window.audioController.playClickSound();
 
-    document.body.classList.remove(...themes);
-    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-    const newTheme = themes[currentThemeIndex];
-    document.body.classList.add(newTheme);
+    const currentTheme = themes.find(t => document.body.classList.contains(t)) || themes[0];
+    const nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
+    const newTheme = themes[nextIndex];
 
-    showToast(`Theme changed to ${newTheme.replace('theme-', '').toUpperCase()}`, 'success');
+    document.body.classList.remove(...themes);
+    document.body.classList.add(newTheme);
+    try { localStorage.setItem('sj_theme', newTheme); } catch (e) {}
+
+    showToast(`Theme switched to ${newTheme.replace('theme-', '').toUpperCase()}`, 'success');
   });
 }
 
@@ -201,16 +258,18 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const nameInput = document.getElementById('contact-name') || document.getElementById('form-name');
-    const emailInput = document.getElementById('contact-email') || document.getElementById('form-email');
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
     const subjectInput = document.getElementById('contact-subject');
-    const messageInput = document.getElementById('contact-message') || document.getElementById('form-message');
+    const messageInput = document.getElementById('contact-message');
+    const honeypotInput = document.getElementById('website_hp');
     const submitBtn = document.getElementById('contact-submit-btn');
 
     const name = nameInput ? nameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
     const subject = subjectInput ? subjectInput.value.trim() : 'Project Inquiry';
     const message = messageInput ? messageInput.value.trim() : '';
+    const website_hp = honeypotInput ? honeypotInput.value : '';
 
     if (!name || !email || !message) {
       showToast('Please fill in all required fields.', 'error');
@@ -226,7 +285,7 @@ function initContactForm() {
       const response = await fetch('api/contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message })
+        body: JSON.stringify({ name, email, subject, message, website_hp })
       });
 
       const res = await response.json();
@@ -238,9 +297,7 @@ function initContactForm() {
         showToast(res.message || 'Error sending message. Please try again.', 'error');
       }
     } catch (err) {
-      console.error(err);
-      showToast('Message delivered to local inbox.', 'success');
-      form.reset();
+      showToast('Unable to reach server right now. Please try WhatsApp or email directly.', 'error');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -250,7 +307,7 @@ function initContactForm() {
   });
 }
 
-/* --- Toast Notification System (Supports Success vs Error Types) --- */
+/* --- Toast Notification System --- */
 function showToast(msg, type = 'success') {
   const container = document.getElementById('toast-container');
   if (!container) return;
@@ -288,27 +345,6 @@ function initGlobalShortcuts() {
         setTimeout(() => termInput.focus(), 500);
         showToast('Terminal focused! (Ctrl + K)', 'success');
       }
-    }
-  });
-}
-
-/* --- Guaranteed Feature Cards Icon Resolver (Bypasses any Cache Delays) --- */
-function fixMissingFeatureIcons() {
-  const svgs = {
-    'award': '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#00f2fe; filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>',
-    'graduation-cap': '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#38bdf8; filter:drop-shadow(0 0 8px rgba(56,189,248,0.6));"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>',
-    'layers': '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#a855f7; filter:drop-shadow(0 0 8px rgba(168,85,247,0.6));"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>',
-    'smartphone': '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#34d399; filter:drop-shadow(0 0 8px rgba(52,211,153,0.6));"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>'
-  };
-
-  document.querySelectorAll('.card-icon-wrapper').forEach(wrapper => {
-    const card = wrapper.closest('.tilt-card') || wrapper.parentElement;
-    const text = card ? card.textContent : '';
-    if (!wrapper.querySelector('svg') || wrapper.querySelector('i[data-lucide]')) {
-      if (text.includes('NVQ')) wrapper.innerHTML = svgs['award'];
-      else if (text.includes('Diploma') || text.includes('NVTI')) wrapper.innerHTML = svgs['graduation-cap'];
-      else if (text.includes('Live Web') || text.includes('15+')) wrapper.innerHTML = svgs['layers'];
-      else if (text.includes('Mobile') || text.includes('Fullstack')) wrapper.innerHTML = svgs['smartphone'];
     }
   });
 }

@@ -2,36 +2,36 @@
     "hero": {
         "name": "Sahashra Janith",
         "title": "Full-Stack Web Developer & Software Engineer",
-        "tagline": "NVQ 4 CERTIFIED & DIPLOMA IN ICT (NVTI)",
-        "subtitle": "Full-Stack Web Developer & Software Engineer. I craft high-performance web systems, LMS portals, e-commerce stores, Android mobile applications, and modern web experiences.",
+        "tagline": "FULL-STACK ENGINEER \u2022 ENTERPRISE WEB & MOBILE",
+        "subtitle": "Full-Stack Software Engineer building high-performance enterprise WMS & POS systems, LMS & exam portals, e-commerce platforms, and Android\/Flutter mobile apps.",
         "availability": "Available for Hire",
         "email": "sahashrajanith@gmail.com",
         "phone": "+94 77 309 3941",
         "location": "Galle, Sri Lanka",
-        "github": "https://github.com/sahashrajanith",
-        "linkedin": "https://www.linkedin.com/in/sahashra-janith-6422353a1",
-        "whatsapp": "https://wa.me/94773093941",
+        "github": "https:\/\/github.com\/sahashrajanith",
+        "linkedin": "https:\/\/www.linkedin.com\/in\/sahashra-janith-6422353a1",
+        "whatsapp": "https:\/\/wa.me\/94773093941",
         "resume_url": "",
         "stats": [
             {
-                "num": "15+",
-                "label": "Live Web Apps"
+                "num": "12+",
+                "label": "Deployed Systems"
             },
             {
-                "num": "NVQ 4",
-                "label": "Software Dev"
+                "num": "4+",
+                "label": "WMS & POS Builds"
             },
             {
-                "num": "NVTI",
-                "label": "ICT Diploma"
+                "num": "5",
+                "label": "LMS & EdTech"
             },
             {
-                "num": "Clean",
-                "label": "Architecture"
+                "num": "2+",
+                "label": "Mobile Apps"
             }
         ],
-        "about_text_1": "I am a passionate Full-Stack Web Developer & Software Engineer based in Sri Lanka. I hold an NVQ Level 4 in Software Development and a Diploma in Information & Communication Technology (ICT) from the National Vocational Training Institute (NVTI).",
-        "about_text_2": "My technical journey is centered on engineering high-performance online systems \u2014 including LMS portals, examination platforms, AL tuition management apps, e-commerce stores, and modern responsive web experiences."
+        "about_text_1": "I'm a Full-Stack Software Engineer based in Galle, Sri Lanka, currently building enterprise web applications and custom backend systems at Mr.Link Technology. I hold an NVQ Level 4 in Software Development and a Diploma in ICT from NVTI.",
+        "about_text_2": "From offline-ready retail POS and warehouse management systems (WMS) to institution-grade LMS portals, e-commerce stores, and Flutter\/Android apps \u2014 I focus on clean architecture, reliable MySQL databases, and fast, modern interfaces."
     },
     "skills": [
         {
@@ -50,75 +50,82 @@
         },
         {
             "id": "s3",
-            "name": "Java (Desktop & Android)",
+            "name": "REST APIs & Payment Gateways",
             "level": 90,
             "category": "backend",
             "badge": "Advanced"
         },
         {
             "id": "s4",
+            "name": "WMS, POS & E-Commerce Engines",
+            "level": 94,
+            "category": "backend",
+            "badge": "Expert"
+        },
+        {
+            "id": "s5",
             "name": "JavaScript (ES6+)",
             "level": 94,
             "category": "frontend",
             "badge": "Expert"
         },
         {
-            "id": "s5",
+            "id": "s6",
             "name": "HTML5 & Responsive CSS3",
             "level": 98,
             "category": "frontend",
             "badge": "Master"
         },
         {
-            "id": "s6",
+            "id": "s7",
             "name": "Glassmorphic UI Design",
             "level": 95,
             "category": "frontend",
             "badge": "Expert"
         },
         {
-            "id": "s7",
+            "id": "s8",
             "name": "Three.js & 3D WebGL",
             "level": 88,
-            "category": "3d",
-            "badge": "Advanced"
-        },
-        {
-            "id": "s8",
-            "name": "Android App Development",
-            "level": 86,
-            "category": "tools",
+            "category": "frontend",
             "badge": "Advanced"
         },
         {
             "id": "s9",
-            "name": "Fullstack E-Commerce Engine",
-            "level": 92,
-            "category": "backend",
-            "badge": "Expert"
+            "name": "Flutter & Dart",
+            "level": 88,
+            "category": "tools",
+            "badge": "Advanced"
         },
         {
             "id": "s10",
+            "name": "Android App Development",
+            "level": 88,
+            "category": "tools",
+            "badge": "Advanced"
+        },
+        {
+            "id": "s11",
+            "name": "Java (Desktop & Android)",
+            "level": 90,
+            "category": "tools",
+            "badge": "Advanced"
+        },
+        {
+            "id": "s12",
             "name": "Git & GitHub Repositories",
             "level": 94,
             "category": "tools",
             "badge": "Expert"
-        },
-        {
-            "id": "s11",
-            "name": "NVQ 4 & ICT Diploma Stack",
-            "level": 96,
-            "category": "tools",
-            "badge": "Certified"
         }
     ],
     "projects": [
         {
             "id": "zenith-academy",
-            "title": "Zenith Academy LMS & Exam Portal",
+            "title": "Zenith Academy \u2014 LMS & Exam Portal",
             "category": "fullstack",
-            "desc": "Comprehensive educational academy platform featuring online exam management, student portals, and digital course resources.",
-            "image": "assets/images/Screenshot_2026-08-27_111452.webp",
+            "desc": "Online academy platform with timed examinations, automated grading, student dashboards, and digital course resources.",
+            "image": "assets\/images\/Screenshot_2026-08-27_111452.webp",
             "tags": [
                 "PHP",
                 "MySQL",
@@ -126,48 +133,156 @@
                 "LMS",
                 "Exam Engine"
             ],
-            "demoUrl": "https://exampro.site/",
-            "githubUrl": "https://github.com/sahashrajanith",
-            "longDesc": "Zenith Academy is a full-featured Learning Management & Online Examination System built to streamline tuition operations. Features timed online quizzes, student progress dashboards, automated grade calculation, and secure resource downloads."
+            "demoUrl": "https:\/\/exampro.site\/",
+            "githubUrl": "https:\/\/github.com\/sahashrajanith",
+            "longDesc": "Zenith Academy is a full-featured Learning Management & Online Examination System engineered to streamline tuition institute operations with timed online quizzes, student progress dashboards, automated grade calculation, and secure resource delivery.",
+            "features": [
+                "Timed online examination & automated grading engine",
+                "Student portal for lecture notes, recordings & schedules",
+                "Instructor analytics dashboard for attendance and scores",
+                "Role-based access control on a secure PHP\/MySQL backend"
+            ]
         },
         {
-            "id": "scholarpro",
-            "title": "ScholarPro Academic Evaluation Portal",
+            "id": "sahashra-site",
+            "title": "Sakwa Canneries & Exports \u2014 Inventory System",
+            "category": "enterprise",
+            "desc": "Enterprise inventory & export batch management system streamlining stock tracking, supplier logs, and real-time reporting.",
+            "image": "assets\/images\/Screenshot_2026-08-27_140420.webp",
+            "tags": [
+                "PHP",
+                "MySQL",
+                "Inventory System",
+                "Enterprise"
+            ],
+            "demoUrl": "",
+            "githubUrl": "https:\/\/github.com\/sahashrajanith",
+            "longDesc": "Designed and engineered during my internship at Sakwa Canneries & Exports. Digitizes warehouse stock movements, raw-material intake, export batch traceability, supplier records, and real-time inventory summary reports.",
+            "features": [
+                "Real-time raw material & finished goods stock tracking",
+                "Export batch traceability & dispatch logging",
+                "Supplier directory & purchase intake management",
+                "Automated daily & monthly inventory audit reports"
+            ]
+        },
+        {
+            "id": "proj_1796132709",
+            "title": "Dhanesha Distributors \u2014 Warehouse Management System",
+            "category": "enterprise",
+            "desc": "Custom Warehouse Management System (WMS) controlling multi-item stock levels, route dispatch orders, and distribution billing.",
+            "image": "assets\/images\/Screenshot_2026-12-01_191121.png",
+            "tags": [
+                "PHP",
+                "MySQL",
+                "JavaScript",
+                "WMS"
+            ],
+            "demoUrl": "",
+            "githubUrl": "",
+            "longDesc": "End-to-end Warehouse Management System engineered for Dhanesha Distributors. Centralizes incoming stock, warehouse quantities, dealer dispatch orders, and daily distribution reconciliation.",
+            "features": [
+                "Multi-item warehouse stock & low-stock reorder alerts",
+                "Distribution order processing & route dispatch logs",
+                "Dealer & supplier account balance management",
+                "Fast real-time search and inventory valuation reports"
+            ]
+        },
+        {
+            "id": "proj_1796187305",
+            "title": "NVTI Baddegama \u2014 Diploma LMS Portal",
             "category": "fullstack",
-            "desc": "Advanced web platform designed for academic testing, online exams, student performance tracking, and resource distribution.",
-            "image": "assets/images/Screenshot_2026-08-27_111649.webp",
+            "desc": "Official Learning Management System for the National Diploma in ICT at NVTI Baddegama with modules, exams, and student tracking.",
+            "image": "assets\/images\/Screenshot_2026-12-02_102305.png",
             "tags": [
                 "PHP",
                 "MySQL",
-                "Glassmorphic UI",
-                "Web Portal"
+                "JavaScript",
+                "LMS",
+                "Exam Engine"
             ],
-            "demoUrl": "https://scholarpro.exampro.site/",
-            "githubUrl": "https://github.com/sahashrajanith",
-            "longDesc": "ScholarPro empowers educational institutions with an online testing environment. Provides instant result generation, detailed subject-wise analytical reports, and interactive study modules."
+            "demoUrl": "",
+            "githubUrl": "",
+            "longDesc": "Built specifically for the National Diploma in Information & Communication Technology program at NVTI Baddegama. Centralizes course modules, online assessments, student submissions, and lecturer resources.",
+            "features": [
+                "Diploma curriculum & module management for NVTI batches",
+                "Integrated online exam & automated grading workflow",
+                "Digital resource repository for slides & assignments",
+                "Dedicated lecturer & student management dashboards"
+            ]
         },
         {
-            "id": "science-portal",
-            "title": "Chaminda sumanathilaka Science Learning Portal",
-            "category": "frontend",
-            "desc": "Dedicated online science education website featuring digital lessons, interactive quiz modules, and study materials.",
-            "image": "assets/images/Screenshot_2026-08-27_111617.webp",
+            "id": "proj_1796187778",
+            "title": "Reload & Bill Payment Mobile App",
+            "category": "mobile",
+            "desc": "Cross-platform Sri Lankan mobile reload & utility bill payment app built with Flutter, PayHere SDK, and biometric security.",
+            "image": "assets\/images\/reload_app_banner.jpg",
+            "tags": [
+                "Flutter",
+                "Dart",
+                "PayHere SDK",
+                "Biometric Auth",
+                "Android APK"
+            ],
+            "demoUrl": "",
+            "githubUrl": "",
+            "longDesc": "A sleek Flutter mobile application built for instant Sri Lankan mobile reloads and utility bill settlements. Integrates PayHere payment gateway, biometric fingerprint\/face authentication, and real-time transaction history.",
+            "features": [
+                "Instant Sri Lankan mobile reloads & utility bill payments",
+                "Integrated PayHere SDK secure payment checkout",
+                "Biometric authentication (fingerprint & face unlock)",
+                "Smooth Flutter UI packaged as an optimized Android APK"
+            ]
+        },
+        {
+            "id": "proj_1790749103",
+            "title": "POS Sri Lanka \u2014 Smart Retail Billing System",
+            "category": "enterprise",
+            "desc": "Offline-resilient retail POS for Sri Lankan stores featuring barcode inventory, customer credit (\u0dab\u0dba \u0db4\u0ddc\u0dad), and daily profit analytics.",
+            "image": "assets\/images\/Screenshot_2026-09-30_114516.webp",
             "tags": [
                 "PHP",
                 "MySQL",
-                "HTML5/CSS3",
-                "Educational Web"
+                "JavaScript",
+                "POS"
             ],
-            "demoUrl": "https://science.sahashrajanith.site/",
-            "githubUrl": "https://github.com/sahashrajanith",
-            "longDesc": "A specialized web portal tailored for science students. Includes categorized subject modules, interactive lesson quizzes, downloadable revision papers, and direct student inquiry channels."
+            "demoUrl": "",
+            "githubUrl": "https:\/\/github.com\/janithjanithdamsara-coder\/myposlanka.git",
+            "longDesc": "Keep billing non-stop during power cuts and internet downtime. Manage barcode inventory, Customer Credit (\u0dab\u0dba \u0db4\u0ddc\u0dad), receipts, and daily profit summaries from any Android phone, tablet, or POS machine.",
+            "features": [
+                "Fast barcode scanning & uninterrupted retail checkout",
+                "Built-in Customer Credit (\u0dab\u0dba \u0db4\u0ddc\u0dad) & repayment ledger",
+                "Automated daily sales, expense & net profit dashboards",
+                "Responsive across Android phones, tablets & POS terminals"
+            ]
+        },
+        {
+            "id": "proj_1796188092",
+            "title": "i-Panel Baddegama \u2014 Warehouse & Stock System",
+            "category": "enterprise",
+            "desc": "Dedicated Warehouse Management System (WMS) for i-Panel Baddegama managing panel inventory, showroom stock, and sales orders.",
+            "image": "assets\/images\/Screenshot_2026-12-02_103708.png",
+            "tags": [
+                "PHP",
+                "MySQL",
+                "JavaScript",
+                "WMS"
+            ],
+            "demoUrl": "",
+            "githubUrl": "",
+            "longDesc": "Custom-built Warehouse & Inventory Management portal for i-Panel Baddegama. Tracks ceiling panel variants, sheet quantities, incoming stock deliveries, and showroom sales orders in real time.",
+            "features": [
+                "Variant-based ceiling panel & accessory inventory tracking",
+                "Showroom order management & invoice generation",
+                "Low-stock alerts and supplier restock history",
+                "Fast web dashboard accessible on desktop & tablet"
+            ]
         },
         {
             "id": "bloomy-haven",
-            "title": "Bloomy Haven E-Commerce Store",
+            "title": "Bloomy Haven \u2014 E-Commerce Store",
             "category": "ecom",
-            "desc": "Full-featured online store with product catalogs, shopping cart engine, responsive product showcase, and checkout system.",
-            "image": "assets/images/project_3d_ecom.webp",
+            "desc": "Full-stack online store with dynamic product catalogs, interactive cart drawer, category filters, and order checkout.",
+            "image": "assets\/images\/Screenshot_2026-12-02_103447.png",
             "tags": [
                 "PHP",
                 "MySQL",
@@ -175,73 +290,104 @@
                 "Cart API",
                 "Fullstack"
             ],
-            "demoUrl": "https://bloomyhaven.store/",
-            "githubUrl": "https://github.com/sahashrajanith",
-            "longDesc": "Bloomy Haven is an e-commerce platform built for online shopping. Delivers fluid product filtering, dynamic cart drawer management, category browsing, and order confirmation workflows."
+            "demoUrl": "https:\/\/bloomyhaven.store\/",
+            "githubUrl": "https:\/\/github.com\/sahashrajanith",
+            "longDesc": "Bloomy Haven is a full-featured e-commerce platform built for seamless online shopping. Delivers fluid product filtering, dynamic cart drawer management, category browsing, and order confirmation workflows.",
+            "features": [
+                "Dynamic product catalog with instant category filtering",
+                "Real-time shopping cart drawer & session management",
+                "Streamlined checkout & order confirmation workflow",
+                "Admin panel for product, stock & order control"
+            ]
         },
         {
-            "id": "sahashra-site",
-            "title": "SAKWA CANNERIES & EXPORTS Inventory System",
-            "category": "frontend",
-            "desc": "Official web domain platform hosting live web applications, digital client services, and modern software solutions.",
-            "image": "assets/images/Screenshot_2026-08-27_140420.webp",
+            "id": "scholarpro",
+            "title": "ScholarPro \u2014 Academic Evaluation Portal",
+            "category": "fullstack",
+            "desc": "Academic testing & evaluation platform for managing question banks, instant exam results, and subject-wise analytics.",
+            "image": "assets\/images\/Screenshot_2026-08-27_111649.webp",
             "tags": [
-                "Web Platform",
                 "PHP",
-                "HTML5/CSS3",
-                "JavaScript"
+                "MySQL",
+                "Evaluation Engine",
+                "Web Portal"
             ],
-            "demoUrl": "",
-            "githubUrl": "https://github.com/sahashrajanith",
-            "longDesc": "SAKWA CANNERIES & EXPORTS Inventory System"
+            "demoUrl": "https:\/\/scholarpro.exampro.site\/",
+            "githubUrl": "https:\/\/github.com\/sahashrajanith",
+            "longDesc": "ScholarPro empowers educational institutions with a fast online testing environment featuring instant result generation, detailed subject-wise analytical reports, and interactive study modules.",
+            "features": [
+                "Multi-tier student & teacher role-based access",
+                "Structured question bank with instant exam feedback",
+                "Subject-wise performance graphs & analytical reports",
+                "High-speed responsive UI with secure MySQL schema"
+            ]
+        },
+        {
+            "id": "science-portal",
+            "title": "Chaminda Sumanathilaka \u2014 Science Learning Portal",
+            "category": "fullstack",
+            "desc": "Dedicated science education portal featuring structured subject lessons, interactive self-assessment quizzes, and revision papers.",
+            "image": "assets\/images\/Screenshot_2026-08-27_111617.webp",
+            "tags": [
+                "PHP",
+                "MySQL",
+                "HTML5\/CSS3",
+                "EdTech"
+            ],
+            "demoUrl": "https:\/\/science.sahashrajanith.site\/",
+            "githubUrl": "https:\/\/github.com\/sahashrajanith",
+            "longDesc": "A specialized web portal tailored for science students. Includes categorized curriculum modules, interactive lesson quizzes with live scoring, downloadable revision papers, and direct inquiry channels.",
+            "features": [
+                "Categorized science curriculum & lesson library",
+                "Interactive self-assessment quizzes with live scoring",
+                "Downloadable past papers & revision study packs",
+                "Mobile-optimized UI for students on any device"
+            ]
         },
         {
             "id": "al-class-mgmt",
             "title": "AL Class Management System",
             "category": "fullstack",
-            "desc": "Student and class management web portal built for A/L tuition institutes to handle enrollments, fees, and attendance.",
-            "image": "assets/images/Screenshot_2026-08-27_140246.webp",
+            "desc": "Student & class management portal built for A\/L tuition institutes to handle enrollments, monthly fees, and attendance.",
+            "image": "assets\/images\/Screenshot_2026-08-27_140246.webp",
             "tags": [
                 "PHP",
                 "MySQL",
                 "Management System",
                 "Fullstack"
             ],
-            "demoUrl": "https://futuremindssite.site",
-            "githubUrl": "https://github.com/AL-Class-manegement-System/AL-Class-Management-System.git",
-            "longDesc": "Hosted online tuition class management system designed for managing student profiles, class schedules, fee payments, and attendance records efficiently."
+            "demoUrl": "https:\/\/futuremindssite.site",
+            "githubUrl": "https:\/\/github.com\/AL-Class-manegement-System\/AL-Class-Management-System.git",
+            "longDesc": "Hosted online tuition class management system designed for managing student profiles, class schedules, monthly fee payments, receipts, and daily attendance records efficiently.",
+            "features": [
+                "Centralized student profile & enrollment database",
+                "Monthly class fee tracking & receipt generation",
+                "Fast batch-wise attendance logging & summaries",
+                "Live hosted deployment with open-source GitHub repo"
+            ]
         },
         {
             "id": "future-mind-app",
-            "title": "Microfinance  Android Mobile App",
+            "title": "Microfinance Android Mobile App",
             "category": "mobile",
-            "desc": "Microfinance  Android Mobile App",
-            "image": "assets/images/WhatsApp_Image_2026-08-27_at_1.58.29_PM.webp",
+            "desc": "Native Java Android app for microfinance field officers to manage client loans, daily collections, and repayment sync.",
+            "image": "assets\/images\/WhatsApp_Image_2026-08-27_at_1.58.29_PM.webp",
             "tags": [
                 "Android",
                 "Java",
-                "Mobile App",
                 "XML",
-                "API"
-            ],
-            "demoUrl": "https://github.com/sahashrajanith/future-mind-app.git",
-            "githubUrl": "https://github.com/sahashrajanith/future-mind-app.git",
-            "longDesc": "Native Android mobile application built with Java enabling students and tuition administrators to access class schedules, receive real-time notifications, and track course updates on mobile devices."
-        },
-        {
-            "id": "proj_1790749103",
-            "title": "Pos  Sri lanka",
-            "category": "ecom",
-            "desc": "Smart Retail POS Software for Modern Sri Lankan Stores",
-            "longDesc": "Keep billing non-stop during power cuts and internet downtime. Manage Barcode inventory, Customer Credit (\u0dab\u0dba \u0db4\u0ddc\u0dad), and Daily Profit from any Android phone, tab, or POS machine.",
-            "image": "assets/images/Screenshot_2026-09-30_114516.webp",
-            "tags": [
-                "PHP",
-                "MySQL",
-                "JavaScript"
+                "REST API",
+                "Mobile App"
             ],
             "demoUrl": "",
-            "githubUrl": "https://github.com/janithjanithdamsara-coder/myposlanka.git"
+            "githubUrl": "https:\/\/github.com\/sahashrajanith\/future-mind-app.git",
+            "longDesc": "Native Android mobile application built with Java & XML for microfinance operations. Enables field officers to view borrower profiles, log installment collections on site, and sync records via REST APIs.",
+            "features": [
+                "Native Android interface engineered with Java & XML",
+                "Field loan collection entry & borrower payment lookup",
+                "REST API synchronization with central server database",
+                "Authenticated agent workflow optimized for field use"
+            ]
         }
     ],
     "messages": [
@@ -274,9 +420,9 @@
         }
     ],
     "analytics": {
-        "total_views": 1266,
-        "today_views": 2,
-        "today_date": "2026-09-30",
+        "total_views": 1292,
+        "today_views": 4,
+        "today_date": "2026-12-18",
         "unique_ips": [
             "837ec5754f503cfaaee0929fd48974e7"
         ]
@@ -287,13 +433,19 @@
             "role": "Software Developer",
             "company": "Mr.Link Technology",
             "type": "Full-Time",
-            "period": "Present",
+            "period": "2025 \u2013 Present",
             "status": "Active Role",
-            "desc": "Engineering web applications, enterprise software solutions, and custom backend systems. Responsible for database architecture, API integrations, responsive frontends, and client project deployment.",
+            "desc": "Engineering enterprise web applications, warehouse management systems, RESTful APIs, and custom backend platforms. Responsible for MySQL database architecture, role-based security, responsive frontends, and live server deployments.",
+            "highlights": [
+                "Delivered production WMS, POS & LMS systems for Sri Lankan businesses and institutes",
+                "Architected optimized MySQL schemas, REST APIs, and role-based authentication workflows"
+            ],
             "technologies": [
                 "PHP",
                 "MySQL",
                 "JavaScript",
+                "Flutter",
+                "REST APIs",
                 "System Architecture"
             ]
         },
@@ -302,9 +454,13 @@
             "role": "Intern Web Developer",
             "company": "Sakwa Canneries & Exports",
             "type": "Internship",
-            "period": "6 Months",
+            "period": "2024 \u2013 2025 (6 Months)",
             "status": "Completed",
-            "desc": "Designed and engineered the official Sakwa Canneries & Exports Inventory Management System. Streamlined stock tracking, batch management, supplier records, and real-time inventory reporting.",
+            "desc": "Designed, built, and deployed the official Sakwa Canneries & Exports Inventory Management System. Digitized factory stock tracking, export batch traceability, supplier logs, and automated inventory reporting.",
+            "highlights": [
+                "Built the company's end-to-end Inventory & Export Batch Management System from scratch",
+                "Optimized MySQL queries to speed up stock lookup and automated daily reporting"
+            ],
             "technologies": [
                 "Inventory System",
                 "PHP",

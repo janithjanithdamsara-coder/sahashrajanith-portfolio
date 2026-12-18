@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DEVELOPER CLI TERMINAL CONTROLLER (WITH AUTO-FOCUS ON QUICK ACTIONS)
+   DEVELOPER CLI TERMINAL CONTROLLER (DYNAMIC & STANDARDIZED V3.0)
    ========================================================================== */
 
 class DeveloperTerminal {
@@ -40,32 +40,47 @@ class DeveloperTerminal {
       }
     });
 
-    // Quick action buttons with AUTO-FOCUS ON TERMINAL INPUT
     const actionBtns = document.querySelectorAll('.term-action-btn, .term-quick-btn');
     actionBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const cmd = btn.getAttribute('data-cmd');
         if (cmd) {
           this.executeCommand(cmd);
-          this.inputEl.focus(); // Auto-focus input for seamless typing!
+          this.inputEl.focus();
         }
       });
     });
+  }
+
+  escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
   }
 
   appendLine(userCmd, outputHtml) {
     const line = document.createElement('div');
     line.className = 'terminal-line';
     line.innerHTML = `
-      <div><span class="prompt-user">sahashra@dev</span>:<span class="prompt-dir">~/portfolio</span>$&nbsp;<span class="cmd-text">${userCmd}</span></div>
+      <div><span class="prompt-user">sahashra@dev</span>:<span class="prompt-dir">~/portfolio$</span>&nbsp;<span class="cmd-text">${this.escapeHtml(userCmd)}</span></div>
       <div class="terminal-output">${outputHtml}</div>
     `;
     this.bodyEl.appendChild(line);
     this.bodyEl.scrollTop = this.bodyEl.scrollHeight;
   }
 
+  getProjectsList() {
+    if (window.portfolioData && Array.isArray(window.portfolioData.projects)) {
+      return window.portfolioData.projects;
+    }
+    return [];
+  }
+
   executeCommand(cmd) {
     const cleanCmd = cmd.toLowerCase().trim();
+    const projects = this.getProjectsList();
+    const projCount = projects.length || 12;
 
     if (window.audioController) {
       window.audioController.playKeystrokeSound();
@@ -75,69 +90,71 @@ class DeveloperTerminal {
       case 'help':
         this.appendLine(cmd, `
           <strong>Available CLI Commands:</strong><br/>
-          • <span class="terminal-accent">about</span> &nbsp;&nbsp;&nbsp;- Developer background & qualifications<br/>
-          • <span class="terminal-accent">skills</span> &nbsp;&nbsp;- Full technical stack & matrix<br/>
-          • <span class="terminal-accent">projects</span> - Showcase of 7 real live applications<br/>
-          • <span class="terminal-accent">contact</span> &nbsp;- Email, WhatsApp & Social profiles<br/>
-          • <span class="terminal-accent">theme cyber|emerald|amber</span> - Switch theme palette<br/>
+          • <span class="terminal-accent">about</span> &nbsp;&nbsp;&nbsp;- Developer background, role &amp; qualifications<br/>
+          • <span class="terminal-accent">skills</span> &nbsp;&nbsp;- Full technical stack (Backend, Frontend, Mobile)<br/>
+          • <span class="terminal-accent">projects</span> - List all ${projCount} deployed systems &amp; apps<br/>
+          • <span class="terminal-accent">contact</span> &nbsp;- Email, WhatsApp &amp; Social profiles<br/>
+          • <span class="terminal-accent">theme cyber|emerald|amber</span> - Switch accent theme<br/>
           • <span class="terminal-accent">clear</span> &nbsp;&nbsp;&nbsp;- Clear terminal history
         `);
         break;
 
       case 'about':
         this.appendLine(cmd, `
-          <strong>Sahashra Janith</strong> | Full-Stack Web Developer<br/>
-          🎓 Qualifications: NVQ Level 4 in Software Development & Diploma in ICT (NVTI)<br/>
-          🚀 Experience: 15+ Live Web Systems (LMS, Exam Portals, E-Commerce, Android Apps)<br/>
-          💻 Main Tech: PHP, MySQL, Java, Android, JavaScript (ES6+), 3D WebGL (Three.js)
+          <strong>Sahashra Janith Damsara</strong> | Full-Stack Software Engineer<br/>
+          🏢 Current Role: Software Developer at Mr.Link Technology (2025 – Present)<br/>
+          🎓 Qualifications: NVQ Level 4 in Software Development &amp; Diploma in ICT (NVTI)<br/>
+          🚀 Portfolio: ${projCount} Deployed Systems (WMS, POS, LMS, E-Commerce &amp; Mobile Apps)<br/>
+          📍 Location: Galle, Sri Lanka
         `);
         break;
 
       case 'skills':
         this.appendLine(cmd, `
           <strong>Technical Stack:</strong><br/>
-          [Backend] &nbsp;&nbsp;: PHP 8, MySQL, Java Core, Android SDK<br/>
-          [Frontend] : JavaScript (ES6+), HTML5, CSS3, Three.js (WebGL)<br/>
-          [Tools] &nbsp;&nbsp;&nbsp;&nbsp;: Git, GitHub, XAMPP, VS Code, Android Studio
+          [Backend] &nbsp;: PHP 8, MySQL, REST APIs, PayHere SDK, WMS/POS Engines<br/>
+          [Frontend] : JavaScript (ES6+), HTML5, CSS3, Modern Glassmorphic UI, Three.js<br/>
+          [Mobile] &nbsp;&nbsp;: Flutter &amp; Dart, Native Android (Java &amp; XML), Biometric Auth<br/>
+          [Tools] &nbsp;&nbsp;&nbsp;: Git, GitHub, Android Studio, VS Code, XAMPP
         `);
         break;
 
-      case 'projects':
-        this.appendLine(cmd, `
-          <strong>Featured Live Projects:</strong><br/>
-          1. Zenith Academy Platform &nbsp;&nbsp;- <a href="https://exampro.site/" target="_blank" style="color:var(--accent-cyan);">exampro.site</a><br/>
-          2. ScholarPro Exam Portal &nbsp;&nbsp;&nbsp;- <a href="https://scholarpro.exampro.site/" target="_blank" style="color:var(--accent-cyan);">scholarpro.exampro.site</a><br/>
-          3. Science Tuition Platform &nbsp;- <a href="https://science.sahashrajanith.site/" target="_blank" style="color:var(--accent-cyan);">science.sahashrajanith.site</a><br/>
-          4. AL Class Management System - <a href="https://futuremindssite.site" target="_blank" style="color:var(--accent-cyan);">futuremindssite.site</a><br/>
-          5. Bloomy Haven Store &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <a href="https://bloomyhaven.store/" target="_blank" style="color:var(--accent-cyan);">bloomyhaven.store</a><br/>
-          6. Personal Portfolio &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <a href="https://sahashrajanith.site/" target="_blank" style="color:var(--accent-cyan);">sahashrajanith.site</a>
-        `);
+      case 'projects': {
+        const rows = projects.length
+          ? projects.map((p, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const title = this.escapeHtml(p.title);
+              const link = p.demoUrl && /^https?:\/\//i.test(p.demoUrl)
+                ? ` — <a href="${this.escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">${this.escapeHtml(p.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`
+                : ' — <span style="color:#64748b;">Private / Client Deployment</span>';
+              return `${num}. ${title}${link}`;
+            }).join('<br/>')
+          : 'No projects loaded.';
+        this.appendLine(cmd, `<strong>Deployed Systems &amp; Apps (${projCount}):</strong><br/>${rows}`);
         break;
+      }
 
       case 'contact':
         this.appendLine(cmd, `
           <strong>Direct Contact Information:</strong><br/>
           📧 Email &nbsp;&nbsp;&nbsp;&nbsp;: <a href="mailto:sahashrajanith@gmail.com" style="color:var(--accent-cyan);">sahashrajanith@gmail.com</a><br/>
-          📱 Phone/WA : <a href="https://wa.me/94773093941" target="_blank" style="color:var(--accent-cyan);">+94 77 309 3941</a><br/>
-          🐙 GitHub &nbsp;&nbsp;: <a href="https://github.com/sahashrajanith" target="_blank" style="color:var(--accent-cyan);">github.com/sahashrajanith</a><br/>
-          💼 LinkedIn : <a href="https://www.linkedin.com/in/sahashra-janith-6422353a1" target="_blank" style="color:var(--accent-cyan);">linkedin.com/in/sahashra-janith</a>
+          📱 Phone/WA : <a href="https://wa.me/94773093941" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">+94 77 309 3941</a><br/>
+          🐙 GitHub &nbsp;&nbsp;: <a href="https://github.com/sahashrajanith" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">github.com/sahashrajanith</a><br/>
+          💼 LinkedIn : <a href="https://www.linkedin.com/in/sahashra-janith-6422353a1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">linkedin.com/in/sahashra-janith-6422353a1</a>
         `);
         break;
 
       case 'theme cyber':
-        document.body.className = 'theme-cyber';
-        this.appendLine(cmd, `<span class="terminal-success">Switched to Cyber Blue Theme!</span>`);
-        break;
-
       case 'theme emerald':
-        document.body.className = 'theme-emerald';
-        this.appendLine(cmd, `<span class="terminal-success">Switched to Emerald Green Theme!</span>`);
+      case 'theme amber': {
+        const themeName = cleanCmd.split(' ')[1];
+        const themeClass = `theme-${themeName}`;
+        document.body.classList.remove('theme-cyber', 'theme-emerald', 'theme-amber');
+        document.body.classList.add(themeClass);
+        try { localStorage.setItem('sj_theme', themeClass); } catch (e) {}
+        this.appendLine(cmd, `<span class="terminal-success">Switched to ${themeName.toUpperCase()} theme!</span>`);
         break;
-
-      case 'theme amber':
-        document.body.className = 'theme-amber';
-        this.appendLine(cmd, `<span class="terminal-success">Switched to Amber Gold Theme!</span>`);
-        break;
+      }
 
       case 'clear':
         this.bodyEl.innerHTML = `
@@ -147,7 +164,7 @@ class DeveloperTerminal {
 
       default:
         this.appendLine(cmd, `
-          <span style="color:#ff5f56;">Command not recognized: '${cmd}'. Type <span class="terminal-accent">'help'</span> for command list.</span>
+          <span style="color:#ff5f56;">Command not recognized: '${this.escapeHtml(cmd)}'. Type <span class="terminal-accent">'help'</span> for command list.</span>
         `);
         break;
     }
