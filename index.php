@@ -216,8 +216,8 @@ $publicPortfolio = [
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
   <!-- Main Stylesheet -->
-  <link rel="preload" as="style" href="styles.min.css?v=4.1" />
-  <link rel="stylesheet" href="styles.min.css?v=4.1" />
+  <link rel="preload" as="style" href="styles.min.css?v=4.2" />
+  <link rel="stylesheet" href="styles.min.css?v=4.2" />
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -388,7 +388,7 @@ $publicPortfolio = [
       </div>
     </section>
 
-    <!-- About Me Bento Section -->
+    <!-- About Me Symmetric Bento Section -->
     <section id="about" class="section section-ambient">
       <div class="container">
         <div class="section-header reveal-on-scroll">
@@ -399,108 +399,106 @@ $publicPortfolio = [
           </p>
         </div>
 
-        <div class="bento-about-grid">
-          <!-- Bento Left: Portrait Card -->
-          <div class="bento-card bento-portrait-card reveal-on-scroll">
-            <div class="about-portrait-card">
-              <picture>
-                <source srcset="assets/images/sahashra_portrait.webp" type="image/webp">
-                <img src="assets/images/sahashra_portrait.jpg" alt="<?php echo htmlspecialchars($hero['name'] ?? 'Sahashra Janith'); ?> Portrait" class="about-portrait-img" loading="lazy" width="850" height="1050" decoding="async" />
-              </picture>
-              <div class="portrait-overlay-gradient"></div>
+        <!-- Bento Row 1: Bio Card (Left) + 2x2 Glowing Stats Grid (Right) -->
+        <div class="about-bento-top">
+          <div class="bento-card bento-bio-card reveal-on-scroll">
+            <h3 class="about-heading">
+              Hi, I'm <span style="color:var(--accent-cyan);"><?php echo htmlspecialchars($hero['name'] ?? 'Sahashra Janith'); ?></span> 👋
+            </h3>
 
-              <div class="portrait-name-tag">
-                <h4><?php echo htmlspecialchars($hero['name'] ?? 'Sahashra Janith'); ?></h4>
-                <p><?php echo htmlspecialchars($hero['title'] ?? 'Full-Stack Web Developer & Software Engineer'); ?></p>
+            <p class="about-text">
+              <?php echo htmlspecialchars($hero['about_text_1'] ?? ''); ?>
+            </p>
+
+            <p class="about-text">
+              <?php echo htmlspecialchars($hero['about_text_2'] ?? ''); ?>
+            </p>
+
+            <div class="about-info-grid">
+              <div class="info-pill">
+                <span class="info-label">Full Name</span>
+                <span class="info-val">Sahashra Janith Damsara</span>
+              </div>
+              <div class="info-pill">
+                <span class="info-label">Core Stack</span>
+                <span class="info-val">PHP, MySQL, JS, Flutter, Java</span>
+              </div>
+              <div class="info-pill">
+                <span class="info-label">Location</span>
+                <span class="info-val"><?php echo htmlspecialchars($hero['location'] ?? 'Galle, Sri Lanka'); ?></span>
+              </div>
+              <div class="info-pill">
+                <span class="info-label">Availability</span>
+                <span class="info-val" style="color:var(--accent-emerald); font-weight:700;"><?php echo htmlspecialchars($hero['availability'] ?? 'Available for Hire'); ?></span>
               </div>
             </div>
 
-            <div class="about-photo-badges">
-              <div class="photo-pill-badge">
-                <i class="fa-solid fa-location-dot" style="color:var(--accent-cyan);"></i>
-                <span><?php echo htmlspecialchars($hero['location'] ?? 'Galle, Sri Lanka'); ?></span>
-              </div>
-              <div class="photo-pill-badge">
-                <i class="fa-solid fa-building" style="color:var(--accent-emerald);"></i>
-                <span>Mr.Link Technology</span>
-              </div>
+            <div style="margin-top:22px;">
+              <a href="#contact" class="btn-primary">
+                <span>Start A Project With Me</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </a>
             </div>
           </div>
 
-          <!-- Bento Right Column -->
-          <div class="bento-right-stack">
-            <!-- Bio & Quick Facts Card -->
-            <div class="bento-card bento-bio-card reveal-on-scroll">
-              <h3 class="about-heading">
-                Hi, I'm <span style="color:var(--accent-cyan);"><?php echo htmlspecialchars($hero['name'] ?? 'Sahashra Janith'); ?></span> 👋
-              </h3>
-
-              <p class="about-text">
-                <?php echo htmlspecialchars($hero['about_text_1'] ?? ''); ?>
-              </p>
-
-              <p class="about-text">
-                <?php echo htmlspecialchars($hero['about_text_2'] ?? ''); ?>
-              </p>
-
-              <div class="about-info-grid">
-                <div class="info-pill">
-                  <span class="info-label">Full Name</span>
-                  <span class="info-val">Sahashra Janith Damsara</span>
+          <div class="about-stats-bento reveal-on-scroll">
+            <?php
+              $statIcons = [
+                'fa-solid fa-rocket',
+                'fa-solid fa-warehouse',
+                'fa-solid fa-graduation-cap',
+                'fa-solid fa-mobile-screen-button'
+              ];
+              $statColors = [
+                '#00f2fe',
+                '#38bdf8',
+                '#a855f7',
+                '#34d399'
+              ];
+              foreach ($hero['stats'] ?? [] as $sIdx => $st):
+                $sIcon = $statIcons[$sIdx % count($statIcons)];
+                $sColor = $statColors[$sIdx % count($statColors)];
+            ?>
+              <div class="bento-card bento-stat-tile">
+                <div class="bento-stat-icon" style="color:<?php echo $sColor; ?>; border-color:<?php echo $sColor; ?>33; background:<?php echo $sColor; ?>14;">
+                  <i class="<?php echo $sIcon; ?>"></i>
                 </div>
-                <div class="info-pill">
-                  <span class="info-label">Core Stack</span>
-                  <span class="info-val">PHP, MySQL, JS, Flutter, Java</span>
-                </div>
-                <div class="info-pill">
-                  <span class="info-label">Specialty</span>
-                  <span class="info-val">WMS, POS, LMS &amp; Mobile Apps</span>
-                </div>
-                <div class="info-pill">
-                  <span class="info-label">Availability</span>
-                  <span class="info-val" style="color:var(--accent-emerald); font-weight:700;"><?php echo htmlspecialchars($hero['availability'] ?? 'Available for Hire'); ?></span>
-                </div>
+                <div class="bento-stat-num"><?php echo htmlspecialchars($st['num']); ?></div>
+                <div class="bento-stat-lbl"><?php echo htmlspecialchars($st['label']); ?></div>
               </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
 
-              <!-- Stats Bar -->
-              <div class="about-stats-bar">
-                <?php foreach ($hero['stats'] ?? [] as $st): ?>
-                  <div class="stat-item">
-                    <div class="stat-num"><?php echo htmlspecialchars($st['num']); ?></div>
-                    <div class="stat-lbl"><?php echo htmlspecialchars($st['label']); ?></div>
-                  </div>
-                <?php endforeach; ?>
-              </div>
-
-              <div style="margin-top:24px;">
-                <a href="#contact" class="btn-primary">
-                  <span>Start A Project With Me</span>
-                  <i class="fa-solid fa-paper-plane"></i>
-                </a>
-              </div>
+        <!-- Bento Row 2: 3 Equal Credentials & Role Cards -->
+        <div class="about-bento-bottom">
+          <div class="bento-card credential-card reveal-on-scroll">
+            <div class="card-icon-wrapper" style="background: rgba(0, 242, 254, 0.12); border-color: rgba(0, 242, 254, 0.4);">
+              <i class="fa-solid fa-award" style="font-size:1.3rem; color:var(--accent-cyan);"></i>
             </div>
+            <div>
+              <h3>NVQ Level 4 — Software Dev</h3>
+              <p>Nationally certified in software engineering principles, OOP, relational databases, and full-stack application development.</p>
+            </div>
+          </div>
 
-            <!-- Clean 2-Card Credentials Row (Zero Repetition, Zero Orphan Cards) -->
-            <div class="bento-credentials-row">
-              <div class="bento-card credential-card reveal-on-scroll">
-                <div class="card-icon-wrapper" style="background: rgba(0, 242, 254, 0.12); border-color: rgba(0, 242, 254, 0.4);">
-                  <i class="fa-solid fa-award" style="font-size:1.3rem; color:var(--accent-cyan);"></i>
-                </div>
-                <div>
-                  <h3>NVQ Level 4 — Software Dev</h3>
-                  <p>Nationally certified in software engineering principles, OOP, relational databases, and full-stack application development.</p>
-                </div>
-              </div>
+          <div class="bento-card credential-card reveal-on-scroll">
+            <div class="card-icon-wrapper" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.4);">
+              <i class="fa-solid fa-graduation-cap" style="font-size:1.3rem; color:#38bdf8;"></i>
+            </div>
+            <div>
+              <h3>Diploma in ICT (NVTI)</h3>
+              <p>Completed Diploma in Information &amp; Communication Technology from the National Vocational Training Institute (NVTI).</p>
+            </div>
+          </div>
 
-              <div class="bento-card credential-card reveal-on-scroll">
-                <div class="card-icon-wrapper" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.4);">
-                  <i class="fa-solid fa-graduation-cap" style="font-size:1.3rem; color:#38bdf8;"></i>
-                </div>
-                <div>
-                  <h3>Diploma in ICT (NVTI)</h3>
-                  <p>Completed Diploma in Information &amp; Communication Technology from the National Vocational Training Institute (NVTI).</p>
-                </div>
-              </div>
+          <div class="bento-card credential-card reveal-on-scroll">
+            <div class="card-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4);">
+              <i class="fa-solid fa-building" style="font-size:1.3rem; color:#34d399;"></i>
+            </div>
+            <div>
+              <h3>Software Dev @ Mr.Link Tech</h3>
+              <p>Engineering enterprise WMS/POS platforms, REST APIs, and custom production web applications full-time in Sri Lanka.</p>
             </div>
           </div>
         </div>
